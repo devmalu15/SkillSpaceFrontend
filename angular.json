@@ -23,7 +23,8 @@
             "polyfills": ["zone.js"],
             "tsConfig": "tsconfig.app.json",
             "assets": [
-              { "glob": "**/*", "input": "public" }
+              { "glob": "**/*", "input": "public", "output": "/" },
+              "src/favicon.ico"
             ],
             "styles": ["src/styles.css"],
             "scripts": []
@@ -54,5 +55,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "327a9501-296a-4b9c-b8fe-bc034b935ced"
   }
 }

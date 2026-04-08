@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @theme {
   --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
@@ -29,48 +31,50 @@ body {
   background-attachment: fixed;
 }
 
-@utility glass {
-  background: var(--surface);
-  backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.4);
-  box-shadow: var(--glass-shadow);
-}
+/* Replace your @utility blocks with this @layer block */
+@layer utilities {
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: var(--glass-shadow);
+  }
 
-@utility liquid-glass {
-  background: rgba(255,255,255,0.35);
-  backdrop-filter: blur(24px) saturate(200%);
-  border: 1px solid rgba(255,255,255,0.6);
-  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.15);
-}
+  .liquid-glass {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 8px 32px 0 rgba(31,38,135,0.15);
+  }
 
-@utility card {
-  @apply p-6 rounded-3xl liquid-glass;
-}
+  .card {
+    @apply p-6 rounded-3xl liquid-glass;
+  }
 
-@utility skill-tag {
-  @apply px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100;
-}
+  .skill-tag {
+    @apply px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100;
+  }
 
-@utility btn {
-  @apply px-6 py-2.5 rounded-2xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
-}
+  .btn {
+    @apply px-6 py-2.5 rounded-2xl font-semibold transition-all duration-300 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
 
-@utility btn-primary {
-  @apply bg-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700;
-}
+  .btn-primary {
+    @apply bg-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700;
+  }
 
-@utility btn-secondary {
-  @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shadow-sm;
-}
+  .btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 shadow-sm;
+  }
 
-@utility btn-glass {
-  @apply bg-white/40 backdrop-blur-md border border-white/50 text-slate-700 hover:bg-white/60 shadow-sm;
-}
+  .btn-glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/50 text-slate-700 hover:bg-white/60 shadow-sm;
+  }
 
-@utility input-field {
-  @apply w-full px-4 py-3 rounded-2xl bg-white/50 border border-white/60 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500/50 transition-all duration-300 placeholder:text-slate-400;
+  .input-field {
+    @apply w-full px-4 py-3 rounded-2xl bg-white/50 border border-white/60 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500/50 transition-all duration-300 placeholder:text-slate-400;
+  }
 }
-
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
