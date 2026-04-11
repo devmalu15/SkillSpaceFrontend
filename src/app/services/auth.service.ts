@@ -30,13 +30,7 @@ export class AuthService {
     }
   }
 
-  fetchProfile(): void {
-    this.api.get<ProfileResponse>('/api/profile').subscribe({
-      next: (p) => { this._profile.set(p); this._loading.set(false); },
-      error: () => { this._profile.set(null); this._loading.set(false); }
-    });
-  }
-
+  
   login(data: AuthResponse): void {
     sessionStorage.setItem('ss_token', data.token);
     sessionStorage.setItem('ss_email', data.email);
@@ -65,19 +59,30 @@ export class AuthService {
     });
   }
 
-  // src/app/services/auth.service.ts
+// src/app/services/auth.service.ts
 
+// Update the fetchProfile method to ensure loading stays true until done
+fetchProfile(): void {
+  this._loading.set(true); // Ensure it's true when starting
+  this.api.get<ProfileResponse>('/api/profile').subscribe({
+    next: (p) => { 
+      this._profile.set(p); 
+      this._loading.set(false); 
+    },
+    error: () => { 
+      this._profile.set(null); 
+      this._loading.set(false); 
+    }
+  });
+}
+
+// Update this logic: Only a user with NO college name is "incomplete"
 isProfileComplete(): boolean {
   const p = this._profile();
-  
-  // If we are currently fetching data, don't trigger a redirect yet
-  if (this._loading()) {
-    return true; 
-  }
+  // If we haven't finished the API call, don't redirect yet
+  if (this.loading()) return true; 
 
-  // A user is "Complete" if they have a college name assigned.
-  // New registrations (empty profiles) will have this as null/empty,
-  // while returning users will have their data.
-  return !!(p && p.collegeName && p.collegeName.trim() !== '');
+  // If the profile has a college name, they already did the "Setup"
+  return !!(p && p.collegeName && p.collegeName.length > 0);
 }
 }

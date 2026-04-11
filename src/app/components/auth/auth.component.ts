@@ -30,24 +30,25 @@ export class AuthComponent implements OnInit {
     private route: ActivatedRoute
   ) {}
 
- // src/app/components/auth/auth.component.ts
-
+ 
 ngOnInit(): void {
-  this.route.queryParams.subscribe(p => {
-    // Check if Google sent a token in the URL params
-    if (p['token']) {
-      this.auth.login({
-        token: p['token'],
-        email: p['email'] || '',
-        userId: p['userId'] || '',
-        fullName: p['fullName'] || '',
-        expiry: ''
-      });
-      // Force navigation to dashboard immediately
-      this.router.navigate(['/dashboard']);
-      return; 
-    }
+  const params = this.route.snapshot.queryParams;
 
+  // 1. If Google redirected here with a token, log in immediately
+  if (params['token']) {
+    this.auth.login({
+      token: params['token'],
+      email: params['email'] || '',
+      userId: params['userId'] || '',
+      fullName: params['fullName'] || '',
+      expiry: ''
+    });
+    this.router.navigate(['/dashboard']);
+    return; // Stop further execution
+  }
+
+  // 2. Otherwise handle normal login/register toggle
+  this.route.queryParams.subscribe(p => {
     if (p['mode'] === 'register') this.isLogin = false;
     if (p['mode'] === 'login') this.isLogin = true;
   });
