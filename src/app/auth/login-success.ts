@@ -7,9 +7,11 @@ import { AuthService } from '../core/auth.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class='min-h-screen flex items-center justify-center'>
-      <p class='text-slate-500 animate-pulse'>Signing you in...</p>
-    </div>`
+<div class="min-h-screen flex flex-col items-center justify-center gap-4" style="background:var(--surface-0)">
+  <div class="w-8 h-8 rounded-full border-2 border-t-transparent animate-spin"
+    style="border-color:rgba(0,200,83,0.3);border-top-color:var(--green-mid)"></div>
+  <p class="text-sm" style="color:var(--text-tertiary)">Signing you in...</p>
+</div>`
 })
 export class LoginSuccess implements OnInit {
   private route  = inject(ActivatedRoute);

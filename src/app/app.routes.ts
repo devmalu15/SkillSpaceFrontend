@@ -6,6 +6,7 @@ export const routes: Routes = [
   { path: 'landing', loadComponent: () => import('./landing/landing').then(m => m.Landing) },
   { path: 'auth', loadComponent: () => import('./auth/auth').then(m => m.Auth) },
   { path: 'login-success', loadComponent: () => import('./auth/login-success').then(m => m.LoginSuccess) },
+  { path: 'setup-profile', canActivate: [authGuard], loadComponent: () => import('./setup-profile/setup-profile').then(m => m.SetupProfile) },
   { path: 'dashboard', canActivate: [authGuard], loadComponent: () => import('./dashboard/dashboard').then(m => m.Dashboard) },
   { path: 'profile', canActivate: [authGuard], loadComponent: () => import('./profile/profile').then(m => m.Profile) },
   { path: 'cards/new', canActivate: [authGuard], loadComponent: () => import('./cards/create-card').then(m => m.CreateCard) },

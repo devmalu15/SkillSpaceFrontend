@@ -14,133 +14,168 @@ import { CardResponse, UpdateCardRequest } from '../models/models';
   imports: [CommonModule, FormsModule, MatIconModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-<div class='min-h-screen max-w-3xl mx-auto px-6 py-8'>
-  <div class='flex items-center gap-3 mb-8'>
-    <a routerLink='/dashboard' class='btn btn-glass py-2 px-3'><mat-icon>arrow_back</mat-icon></a>
-    <h1 class='text-2xl font-extrabold text-slate-900'>Card Detail</h1>
+<div class="min-h-screen page-content bg-glow-green-corner">
+  <div class="max-w-2xl mx-auto px-4 md:px-6 py-6">
+
+    <!-- Back -->
+    <div class="flex items-center gap-3 mb-6">
+      <a routerLink="/dashboard" class="btn btn-ghost py-2 px-3">
+        <mat-icon class="!text-base">arrow_back</mat-icon>
+      </a>
+      <span class="text-sm font-medium" style="color:var(--text-secondary)">Back to Dashboard</span>
+    </div>
+
+    @if (loading()) {
+      <div class="flex justify-center py-20">
+        <span class="spinner spinner-light" style="width:32px;height:32px;border-width:3px"></span>
+      </div>
+    }
+
+    <!-- Card view -->
+    @if (card() && !editing()) {
+      <div class="card space-y-5 animate-fade-up">
+        <!-- Header badges -->
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span [class]="card()!.cardType === 'Project' ? 'badge badge-project' : 'badge badge-study'">
+            {{ card()!.cardType === 'StudyTogether' ? 'Study Together' : card()!.cardType }}
+          </span>
+          <span [class]="card()!.status === 'Open' ? 'badge badge-open' : 'badge badge-closed'">
+            {{ card()!.status }}
+          </span>
+        </div>
+
+        <!-- Title & Description -->
+        <div>
+          <h1 class="font-display text-2xl font-bold mb-2" style="color:var(--text-primary)">{{ card()!.title }}</h1>
+          <p class="text-sm leading-relaxed" style="color:var(--text-secondary)">{{ card()!.description }}</p>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2">
+          @for (tag of card()!.skillTags; track tag) {
+            <span class="skill-tag">{{ tag }}</span>
+          }
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl p-4" style="background:var(--surface-2);border:1px solid var(--border)">
+            <p class="label mb-1">People Needed</p>
+            <p class="font-display font-bold text-xl" style="color:var(--text-primary)">{{ card()!.peopleNeeded }}</p>
+          </div>
+          <div class="rounded-xl p-4" style="background:var(--surface-2);border:1px solid var(--border)">
+            <p class="label mb-1">Pings Received</p>
+            <p class="font-display font-bold text-xl" style="color:var(--text-primary)">{{ card()!.pingCount }}</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Owner info -->
+        <div class="space-y-3">
+          <p class="label">Posted by</p>
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm"
+              style="background:rgba(0,200,83,0.1);color:var(--green-mid);border:1px solid rgba(0,200,83,0.2)">
+              {{ card()!.ownerName?.charAt(0)?.toUpperCase() }}
+            </div>
+            <div class="space-y-1">
+              <p class="font-semibold text-sm" style="color:var(--text-primary)">{{ card()!.ownerName }}</p>
+              <p class="text-xs" style="color:var(--text-tertiary)">{{ card()!.ownerEmail }}</p>
+              @if (card()!.ownerCollege) {
+                <p class="text-xs" style="color:var(--text-secondary)">🎓 {{ card()!.ownerCollege }}</p>
+              }
+              @if (card()!.ownerPhone) {
+                <p class="text-xs" style="color:var(--text-secondary)">📞 {{ card()!.ownerPhone }}</p>
+              }
+              <div class="flex gap-3 mt-1">
+                @if (card()!.ownerLinkedIn) {
+                  <a [href]="card()!.ownerLinkedIn" target="_blank" class="text-xs font-medium" style="color:var(--green-mid)">LinkedIn</a>
+                }
+                @if (card()!.ownerGitHub) {
+                  <a [href]="card()!.ownerGitHub" target="_blank" class="text-xs font-medium" style="color:var(--green-mid)">GitHub</a>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 pt-2">
+          @if (card()!.ownerId !== authService.userId) {
+            <button (click)="ping()" [disabled]="pingLoading()" class="btn btn-primary flex-1 py-3">
+              @if (pingLoading()) { <span class="spinner"></span> }
+              <mat-icon class="!text-base">campaign</mat-icon>
+              Ping Owner
+            </button>
+          }
+          @if (card()!.ownerId === authService.userId) {
+            <button (click)="startEdit()" class="btn btn-secondary flex-1 py-3">
+              <mat-icon class="!text-base">edit</mat-icon> Edit Card
+            </button>
+          }
+        </div>
+
+        @if (pingSuccess()) {
+          <div class="px-4 py-3 rounded-xl text-sm" style="background:rgba(0,200,83,0.08);color:var(--green-mid);border:1px solid rgba(0,200,83,0.15)">
+            ✓ Pinged! The owner will see your interest.
+          </div>
+        }
+        @if (pingError()) {
+          <div class="px-4 py-3 rounded-xl text-sm" style="background:rgba(255,59,48,0.08);color:#ff3b30;border:1px solid rgba(255,59,48,0.15)">
+            {{ pingError() }}
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Edit Form -->
+    @if (card() && editing()) {
+      <div class="card space-y-5 animate-scale-in">
+        <h2 class="font-display text-xl font-bold" style="color:var(--text-primary)">Edit Card</h2>
+
+        <div>
+          <label class="label">Title</label>
+          <input [(ngModel)]="editTitle" class="input-field">
+        </div>
+        <div>
+          <label class="label">Description</label>
+          <textarea [(ngModel)]="editDescription" class="input-field resize-none" style="height:112px"></textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label">Type</label>
+            <select [(ngModel)]="editCardType" class="input-field">
+              <option value="Project">Project</option>
+              <option value="StudyTogether">Study Together</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Status</label>
+            <select [(ngModel)]="editStatus" class="input-field">
+              <option value="Open">Open</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="label">People Needed</label>
+          <input type="number" [(ngModel)]="editPeopleNeeded" class="input-field" min="2" max="20">
+        </div>
+        <div>
+          <label class="label">Skill Tags <span class="normal-case font-normal" style="color:var(--text-tertiary)">(comma separated)</span></label>
+          <input [(ngModel)]="editSkillTags" class="input-field">
+        </div>
+        <div class="flex gap-3">
+          <button (click)="saveEdit()" [disabled]="editLoading()" class="btn btn-primary flex-1 py-3">
+            @if (editLoading()) { <span class="spinner"></span> }
+            Save Changes
+          </button>
+          <button (click)="editing.set(false)" class="btn btn-ghost py-3 px-6">Cancel</button>
+        </div>
+      </div>
+    }
   </div>
-
-  @if (loading()) {
-    <div class='flex justify-center py-20'>
-      <span class='w-10 h-10 border-2 border-blue-100 border-t-blue-600 rounded-full animate-spin'></span>
-    </div>
-  }
-
-  @if (card() && !editing()) {
-    <div class='card border border-white/50 shadow-2xl space-y-5 animate-fade-in'>
-      <div class='flex items-start justify-between'>
-        <span class='px-3 py-1 rounded-full text-xs font-bold'
-          [class.bg-blue-50]='card()!.cardType==="Project"' [class.text-blue-700]='card()!.cardType==="Project"'
-          [class.bg-violet-50]='card()!.cardType!=="Project"' [class.text-violet-700]='card()!.cardType!=="Project"'>
-          {{ card()!.cardType }}
-        </span>
-        <span class='text-xs px-2 py-0.5 rounded-full'
-          [class.bg-green-50]='card()!.status==="Open"' [class.text-green-700]='card()!.status==="Open"'
-          [class.bg-slate-100]='card()!.status!=="Open"' [class.text-slate-500]='card()!.status!=="Open"'>
-          {{ card()!.status }}
-        </span>
-      </div>
-
-      <div>
-        <h2 class='text-2xl font-extrabold text-slate-900'>{{ card()!.title }}</h2>
-        <p class='text-slate-600 mt-2 leading-relaxed'>{{ card()!.description }}</p>
-      </div>
-
-      <div class='flex flex-wrap gap-2'>
-        @for (tag of card()!.skillTags; track tag) { <span class='skill-tag'>{{ tag }}</span> }
-      </div>
-
-      <div class='grid grid-cols-2 gap-4 text-sm'>
-        <div class='p-3 rounded-2xl bg-slate-50'>
-          <p class='text-xs font-bold text-slate-400 uppercase tracking-wider mb-1'>People Needed</p>
-          <p class='font-bold text-slate-900'>{{ card()!.peopleNeeded }}</p>
-        </div>
-        <div class='p-3 rounded-2xl bg-slate-50'>
-          <p class='text-xs font-bold text-slate-400 uppercase tracking-wider mb-1'>Pings Received</p>
-          <p class='font-bold text-slate-900'>{{ card()!.pingCount }}</p>
-        </div>
-      </div>
-
-      <!-- Owner info -->
-      <div class='border-t border-slate-100 pt-4 space-y-1'>
-        <p class='text-xs font-bold text-slate-400 uppercase tracking-wider mb-2'>Posted by</p>
-        <p class='font-bold text-slate-900'>{{ card()!.ownerName }}</p>
-        <p class='text-sm text-slate-500'>{{ card()!.ownerEmail }}</p>
-        @if (card()!.ownerCollege) { <p class='text-sm text-slate-500'>🎓 {{ card()!.ownerCollege }}</p> }
-        @if (card()!.ownerPhone)   { <p class='text-sm text-slate-500'>📞 {{ card()!.ownerPhone }}</p> }
-        @if (card()!.ownerLinkedIn){ <a [href]='card()!.ownerLinkedIn' target='_blank' class='text-sm text-blue-600 hover:underline'>🔗 LinkedIn</a> }
-        @if (card()!.ownerGitHub)  { <a [href]='card()!.ownerGitHub'   target='_blank' class='text-sm text-blue-600 hover:underline'>🐙 GitHub</a> }
-      </div>
-
-      <!-- Actions -->
-      <div class='flex gap-3 pt-2'>
-        @if (card()!.ownerId !== authService.userId) {
-          <button (click)='ping()' [disabled]='pingLoading()' class='btn btn-primary flex-1 py-3'>
-            @if (pingLoading()) { <span class='w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin'></span> }
-            <mat-icon>campaign</mat-icon> Ping Owner
-          </button>
-        }
-        @if (card()!.ownerId === authService.userId) {
-          <button (click)='startEdit()' class='btn btn-glass flex-1 py-3'>
-            <mat-icon>edit</mat-icon> Edit Card
-          </button>
-        }
-      </div>
-
-      @if (pingSuccess()) {
-        <div class='p-3 rounded-xl bg-green-50 text-green-700 text-sm font-medium'>✅ Pinged! The owner will see your interest.</div>
-      }
-      @if (pingError()) {
-        <div class='p-3 rounded-xl bg-red-50 text-red-600 text-sm font-medium'>{{ pingError() }}</div>
-      }
-    </div>
-  }
-
-  <!-- Edit Form -->
-  @if (card() && editing()) {
-    <div class='card border border-white/50 shadow-2xl space-y-5 animate-fade-in'>
-      <h2 class='text-xl font-extrabold text-slate-900'>Edit Card</h2>
-      <div>
-        <label class='text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 block'>Title</label>
-        <input [(ngModel)]='editTitle' class='input-field'>
-      </div>
-      <div>
-        <label class='text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 block'>Description</label>
-        <textarea [(ngModel)]='editDescription' class='input-field h-28 resize-none'></textarea>
-      </div>
-      <div class='grid grid-cols-2 gap-4'>
-        <div>
-          <label class='text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 block'>Type</label>
-          <select [(ngModel)]='editCardType' class='input-field'>
-            <option value='Project'>Project</option>
-            <option value='StudyTogether'>Study Together</option>
-          </select>
-        </div>
-        <div>
-          <label class='text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 block'>Status</label>
-          <select [(ngModel)]='editStatus' class='input-field'>
-            <option value='Open'>Open</option>
-            <option value='Closed'>Closed</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class='text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 block'>People Needed</label>
-        <input type='number' [(ngModel)]='editPeopleNeeded' class='input-field' min='2' max='20'>
-      </div>
-      <div>
-        <label class='text-xs font-bold uppercase tracking-widest text-slate-400 mb-1 block'>Skill Tags (comma separated)</label>
-        <input [(ngModel)]='editSkillTags' class='input-field'>
-      </div>
-      <div class='flex gap-3'>
-        <button (click)='saveEdit()' [disabled]='editLoading()' class='btn btn-primary flex-1 py-3'>
-          @if (editLoading()) { <span class='w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin'></span> }
-          Save Changes
-        </button>
-        <button (click)='editing.set(false)' class='btn btn-glass py-3 px-6'>Cancel</button>
-      </div>
-    </div>
-  }
 </div>`
 })
 export class CardDetail implements OnInit {
