@@ -65,13 +65,19 @@ export class AuthService {
     });
   }
 
-  isProfileComplete(): boolean {
-  const p = this._profile();
-  // If still loading the profile from the API, assume it's complete 
-  // to prevent the guard from redirecting prematurely.
-  if (this._loading()) return true;
+  // src/app/services/auth.service.ts
 
-  // Change logic: User is complete if they have a college name and skills.
-  return !!(p && p.collegeName && p.skills && p.skills.length > 0);
+isProfileComplete(): boolean {
+  const p = this._profile();
+  
+  // If we are currently fetching data, don't trigger a redirect yet
+  if (this._loading()) {
+    return true; 
+  }
+
+  // A user is "Complete" if they have a college name assigned.
+  // New registrations (empty profiles) will have this as null/empty,
+  // while returning users will have their data.
+  return !!(p && p.collegeName && p.collegeName.trim() !== '');
 }
 }

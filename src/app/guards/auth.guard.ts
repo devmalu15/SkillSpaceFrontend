@@ -4,11 +4,14 @@ import { AuthService } from '../services/auth.service';
 
 // src/app/guards/auth.guard.ts
 
+// src/app/guards/auth.guard.ts
+
 export const authGuard: CanActivateFn = (route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  // If the service is still fetching the profile, stay put.
+  // CRITICAL: If the service is still "loading" the profile, 
+  // do not redirect anywhere.
   if (auth.loading()) {
     return true;
   }
@@ -18,7 +21,7 @@ export const authGuard: CanActivateFn = (route, state) => {
     return false;
   }
 
-  // Only redirect to setup if loading is DONE and profile is confirmed incomplete.
+  // Only check completeness once loading is false
   if (!auth.isProfileComplete() && state.url !== '/setup-profile') {
     router.navigate(['/setup-profile']);
     return false;
