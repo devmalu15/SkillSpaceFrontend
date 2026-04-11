@@ -66,7 +66,12 @@ export class AuthService {
   }
 
   isProfileComplete(): boolean {
-    const p = this._profile();
-    return !!(p && p.collegeName && p.skills && p.skills.length > 0);
-  }
+  const p = this._profile();
+  // If still loading the profile from the API, assume it's complete 
+  // to prevent the guard from redirecting prematurely.
+  if (this._loading()) return true;
+
+  // Change logic: User is complete if they have a college name and skills.
+  return !!(p && p.collegeName && p.skills && p.skills.length > 0);
+}
 }

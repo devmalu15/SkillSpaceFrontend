@@ -30,12 +30,25 @@ export class AuthComponent implements OnInit {
     private route: ActivatedRoute
   ) {}
 
-  ngOnInit(): void {
-    this.route.queryParams.subscribe(p => {
-      if (p['mode'] === 'register') this.isLogin = false;
-      if (p['mode'] === 'login') this.isLogin = true;
-    });
-  }
+ ngOnInit(): void {
+  this.route.queryParams.subscribe(p => {
+    if (p['mode'] === 'register') this.isLogin = false;
+    if (p['mode'] === 'login') this.isLogin = true;
+
+    // ADD THIS: Capture Google Auth data from URL parameters
+    if (p['token']) {
+      this.auth.login({
+        token: p['token'],
+        email: p['email'] || '',
+        userId: p['userId'] || '',
+        fullName: p['fullName'] || '',
+        expiry: ''
+      });
+      // Redirect to dashboard instead of landing
+      this.router.navigate(['/dashboard']);
+    }
+  });
+}
 
   async handleSubmit(): Promise<void> {
     if (!this.email || !this.password || (!this.isLogin && !this.fullName)) {
