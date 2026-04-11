@@ -30,15 +30,20 @@ export class AuthService {
     }
   }
 
+
+  // src/app/services/auth.service.ts
+
+login(data: AuthResponse): void {
+  sessionStorage.setItem('ss_token', data.token);
+  sessionStorage.setItem('ss_email', data.email);
+  sessionStorage.setItem('ss_uid', data.userId);
+  sessionStorage.setItem('ss_name', data.fullName);
   
-  login(data: AuthResponse): void {
-    sessionStorage.setItem('ss_token', data.token);
-    sessionStorage.setItem('ss_email', data.email);
-    sessionStorage.setItem('ss_uid', data.userId);
-    sessionStorage.setItem('ss_name', data.fullName);
-    this._user.set(data);
-    this.fetchProfile();
-  }
+  this._user.set(data);
+  
+  // Immediately fetch profile so isProfileComplete() becomes accurate
+  this.fetchProfile(); 
+}
 
   logout(): void {
     sessionStorage.removeItem('ss_token');
