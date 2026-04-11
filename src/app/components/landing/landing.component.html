@@ -1,0 +1,94 @@
+<div class="min-h-screen" style="background:#000;overflow-x:hidden;">
+
+  <!-- Navigation -->
+  <nav class="fixed-nav">
+    <div class="nav-inner">
+      <a routerLink="/" class="logo-text">
+        <span class="logo-s">S</span><span style="color:white">kill</span><span class="logo-s">S</span><span style="color:white">pace</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a routerLink="/auth" [queryParams]="{mode:'login'}"
+           style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.7);text-decoration:none;padding:8px 16px;transition:color 0.2s;"
+           class="hide-on-mobile">Log In</a>
+        <a routerLink="/auth" [queryParams]="{mode:'register'}" class="btn-primary" style="font-size:14px;padding:10px 20px;">
+          Sign Up
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section style="position:relative;padding:120px 24px 80px;overflow:hidden;">
+    <!-- BG Glows -->
+    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:100%;z-index:-1;pointer-events:none;">
+      <div style="position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:120%;aspect-ratio:1;background:rgba(16,185,129,0.05);border-radius:50%;filter:blur(120px);opacity:0.5;"></div>
+      <div style="position:absolute;bottom:-10%;right:-10%;width:50%;aspect-ratio:1;background:rgba(16,185,129,0.05);border-radius:50%;filter:blur(100px);opacity:0.3;"></div>
+    </div>
+
+    <div style="max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1;">
+      <div class="animate-fade-in-up opacity-0" style="animation-fill-mode:forwards;">
+        <span style="display:inline-block;padding:6px 16px;border-radius:9999px;background:rgba(255,255,255,0.05);color:var(--color-primary);font-size:10px;font-weight:700;letter-spacing:0.15em;border:1px solid rgba(255,255,255,0.05);margin-bottom:32px;text-transform:uppercase;backdrop-filter:blur(12px);">
+          The Ultimate Student Collaboration Hub
+        </span>
+      </div>
+
+      <h1 class="animate-fade-in-up opacity-0 delay-100"
+          style="animation-fill-mode:forwards;font-size:clamp(2.5rem,8vw,5rem);font-weight:800;letter-spacing:-0.04em;margin-bottom:32px;line-height:1.05;padding:0 8px;">
+        Find Your Next <br>
+        <span class="text-gradient">Dream Team</span>
+      </h1>
+
+      <p class="animate-fade-in-up opacity-0 delay-200"
+         style="animation-fill-mode:forwards;font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,0.5);max-width:600px;margin:0 auto 48px;line-height:1.7;padding:0 16px;">
+        Connect with like-minded students, build amazing projects, and ace your exams together.
+        The most aesthetic way to find your squad.
+      </p>
+
+      <div class="animate-fade-in-up opacity-0 delay-300"
+           style="animation-fill-mode:forwards;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:0 16px;">
+        <a routerLink="/auth" [queryParams]="{mode:'register'}"
+           class="btn-primary hero-btn" style="font-size:1rem;padding:16px 40px;gap:8px;">
+          Get Started
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a routerLink="/dashboard" class="btn-outline hero-btn" style="font-size:1rem;padding:16px 40px;gap:8px;">
+          Browse Cards
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px 96px;">
+    <div class="features-grid">
+      <div *ngFor="let f of features; let i = index"
+           class="glass-card feature-card animate-fade-in-up opacity-0"
+           [style.animation-delay]="(i * 0.1) + 's'"
+           style="animation-fill-mode:forwards;padding:40px;transition:background 0.3s;">
+        <div style="width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;margin-bottom:32px;transition:transform 0.5s;" class="feature-icon">
+          <!-- Zap -->
+          <svg *ngIf="f.iconType === 'zap'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <!-- Users -->
+          <svg *ngIf="f.iconType === 'users'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <!-- Shield -->
+          <svg *ngIf="f.iconType === 'shield'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="font-size:1.5rem;font-weight:700;margin-bottom:16px;">{{f.title}}</h3>
+        <p style="color:rgba(255,255,255,0.4);line-height:1.6;font-size:0.9rem;">{{f.desc}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="border-top:1px solid rgba(255,255,255,0.05);padding:64px 24px;text-align:center;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <a routerLink="/" class="logo-text" style="display:inline-block;margin-bottom:24px;">
+        <span class="logo-s">S</span><span style="color:white">kill</span><span class="logo-s">S</span><span style="color:white">pace</span>
+      </a>
+      <p style="color:rgba(255,255,255,0.2);font-size:13px;letter-spacing:0.05em;">
+        &copy; {{currentYear}} SkillSpace. Built with passion for students.
+      </p>
+    </div>
+  </footer>
+</div>

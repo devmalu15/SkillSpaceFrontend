@@ -1,0 +1,56 @@
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  text-decoration: none;
+  margin-bottom: 48px;
+  transition: color 0.2s;
+}
+.back-link:hover { color: white; }
+
+.tab-btn {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: var(--font-sans);
+}
+.tab-active { background: white; color: black; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+.tab-inactive { background: transparent; color: rgba(255,255,255,0.4); }
+.tab-inactive:hover { color: white; }
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.field-group { display: flex; flex-direction: column; }
+
+.google-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  background: white;
+  color: black;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+.google-btn:hover { background: rgba(255,255,255,0.9); }
+.google-btn:active { transform: scale(0.98); }

@@ -1,0 +1,82 @@
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+@media (min-width: 768px) { .desktop-nav { display: flex; } }
+
+.mobile-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+@media (min-width: 768px) { .mobile-nav { display: none; } }
+
+.nav-pill {
+  padding: 8px 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: rgba(255,255,255,0.4);
+  background: transparent;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-pill:hover { color: white; background: rgba(255,255,255,0.05); }
+.nav-pill-active { background: white !important; color: black !important; }
+
+.nav-pill-mobile {
+  flex-shrink: 0;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.4);
+  font-family: var(--font-sans);
+  text-decoration: none;
+  display: inline-block;
+}
+.nav-pill-mobile.nav-pill-active { background: white; color: black; }
+
+.user-welcome { text-align: right; display: none; }
+@media (min-width: 1024px) { .user-welcome { display: block; } }
+
+.hide-sm { display: none; }
+@media (min-width: 640px) { .hide-sm { display: inline; } }
+
+.filter-group { flex: 1; min-width: 200px; }
+.filter-select-group { min-width: 160px; }
+
+.card-item:hover .card-title { color: var(--color-primary); }
+.card-item:hover { background: rgba(255,255,255,0.08) !important; }
+
+.icon-btn:hover {
+  background: var(--color-primary) !important;
+  color: black !important;
+  border-color: var(--color-primary) !important;
+}
+.icon-btn.danger:hover {
+  background: rgb(239,68,68) !important;
+  color: white !important;
+  border-color: rgb(239,68,68) !important;
+}
+
+select option { background: #1c1c1e; color: white; }

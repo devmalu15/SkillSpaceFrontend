@@ -1,0 +1,90 @@
+.pings-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+@media (min-width: 768px) {
+  .pings-header { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+}
+
+.tab-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(255,255,255,0.4);
+  background: transparent;
+  font-family: var(--font-sans);
+}
+.tab-pill:hover { color: white; }
+.tab-pill-active {
+  background: var(--color-primary) !important;
+  color: black !important;
+  box-shadow: 0 8px 20px rgba(16,185,129,0.2);
+}
+
+.ping-card:hover { background: rgba(255,255,255,0.07) !important; }
+
+.ping-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+}
+@media (min-width: 768px) {
+  .ping-inner { flex-direction: row; gap: 32px; }
+}
+
+.ping-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+  min-width: 200px;
+}
+
+.reject-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  color: rgb(239,68,68);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s;
+  font-family: var(--font-sans);
+}
+.reject-btn:hover { background: rgba(239,68,68,0.2); }
+.reject-btn:disabled { opacity: 0.5; pointer-events: none; }
+
+.view-card-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  font-family: var(--font-sans);
+}
+.view-card-btn:hover { color: white; background: rgba(255,255,255,0.08); }
