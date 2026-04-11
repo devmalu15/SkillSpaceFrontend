@@ -21,7 +21,7 @@
           <!-- Card Type -->
           <div>
             <label class="text-label" style="display:block;margin-bottom:16px;">What are you looking for?</label>
-            <div class="type-grid">
+            <div class="type-grid" style="display:flex;">
               <button (click)="setCardType('Project')" class="type-btn" [class.type-btn-project]="form.cardType === 'Project'" [class.type-btn-inactive]="form.cardType !== 'Project'">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
                 <span style="font-weight:700;font-size:14px;">Project Partner</span>
